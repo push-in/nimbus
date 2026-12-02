@@ -1,13 +1,58 @@
 # Nimbus
 
+[![Packagist](https://img.shields.io/packagist/v/pushinbr/nimbus?label=pushinbr%2Fnimbus)](https://packagist.org/packages/pushinbr/nimbus)
+![PHP 8.4+](https://img.shields.io/badge/php-%5E8.4-777bb4)
+[![CI](https://img.shields.io/github/actions/workflow/status/push-in/nimbus/ci.yml?branch=main&label=ci)](https://github.com/push-in/nimbus/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/push-in/nimbus?color=1f6feb)](LICENSE)
+
 The API-first PHP framework for the PAM runtime: a Laravel-like application
 structure, one routes file, the Arcano ORM, and persistent PAM workers.
 
-**[Official documentation](https://github.com/push-in/nimbus#readme) ·
-[PAM introduction](https://push-in.github.io/pam-docs/introduction/) ·
+```sh
+curl -fsSL https://github.com/push-in/pam/releases/latest/download/install.sh | sh
+pam init my-api --template api
+cd my-api && pam dev
+```
+
+**[PAM introduction](https://push-in.github.io/pam-docs/introduction/) ·
 [Upgrade guide](UPGRADE.md) · [Changelog](CHANGELOG.md) ·
 [Architecture](docs/ARCHITECTURE.md) ·
-[Report an issue](https://github.com/push-in/pam/issues)**
+[Report an issue](https://github.com/push-in/nimbus/issues)**
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [Start here](#start-here)
+- [Arcano ORM (optional)](#arcano-orm-optional)
+- [Route groups](#route-groups)
+- [Container lifetimes](#container-lifetimes)
+- [Typed configuration](#typed-configuration)
+- [Validation and resources](#validation-and-resources)
+- [Quality gate](#quality-gate)
+- [Distributed rate limiting](#distributed-rate-limiting)
+- [Signed bearer tokens](#signed-bearer-tokens)
+- [API authentication](#api-authentication)
+- [File storage](#file-storage)
+- [Production building blocks](#production-building-blocks)
+- [Queues and the scheduler](#queues-and-the-scheduler)
+- [Web: sessions, CSRF, views and translation (optional)](#web-sessions-csrf-views-and-translation-optional)
+- [Notifications](#notifications)
+- [HTTP client](#http-client)
+- [Events, queued listeners and broadcasting](#events-queued-listeners-and-broadcasting)
+- [Cache and tags](#cache-and-tags)
+- [Tinker](#tinker)
+- [Debug panel](#debug-panel)
+- [Request lifecycle observers](#request-lifecycle-observers)
+- [OpenAPI and generated clients](#openapi-and-generated-clients)
+- [In-memory testing](#in-memory-testing)
+- [License](#license)
+- [Recommended PAM workflow](#recommended-pam-workflow)
+- [API guide](#api-guide)
+- [Production checklist](#production-checklist)
+- [Troubleshooting](#troubleshooting)
+- [Documentation and support](#documentation-and-support)
+
+</details>
 
 ## Start here
 
@@ -696,6 +741,7 @@ on SIGTERM or SIGINT:
 
 ```php
 $background->run(intervalSeconds: 1.0);
+```
 
 ## Web: sessions, CSRF, views and translation (optional)
 
@@ -1250,6 +1296,8 @@ Route parameters are available through `$request->route()`. A path that exists f
 - [PAM introduction](https://push-in.github.io/pam-docs/introduction/)
 - [Package ecosystem](https://push-in.github.io/pam-docs/packages/overview/)
 - [Runtime compatibility](https://push-in.github.io/pam-docs/runtime/compatibility/)
-- [Report an issue](https://github.com/push-in/pam/issues)
+- [Report an issue](https://github.com/push-in/nimbus/issues) · [Good first issues](https://github.com/push-in/nimbus/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 Report security vulnerabilities through GitHub private vulnerability reporting or the PAM security policy, not a public issue.
+
+If Nimbus is useful to you, a star on the repository helps other PHP developers find it.
